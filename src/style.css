@@ -178,6 +178,21 @@ button:focus {
   margin-left: 20px;
 }
 
+.language-toggle {
+  display: flex;
+  align-items: center;
+}
+
+.language-toggle .btn {
+  border-color: #c084f5;
+  color: #fff;
+  font-weight: 600;
+}
+
+.language-toggle .btn:hover {
+  background-color: #623686;
+}
+
 .navbar-nav .nav-item a {
   font-weight: 400;
   transition: all 0.3s ease-out 0s;
@@ -350,6 +365,12 @@ button:focus {
   text-align: left;
 }
 
+.home-location {
+  display: inline-block;
+  margin-top: 1rem;
+  color: #c084f5;
+}
+
 .home-about-social {
   text-align: center !important;
   padding-top: 25px;
@@ -491,6 +512,21 @@ button:focus {
   height: 100% !important;
 }
 
+.project-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.project-technology {
+  border: 1px solid rgba(200, 137, 230, 0.5);
+  border-radius: 999px;
+  color: #e2c6f2;
+  font-size: 0.78rem;
+  padding: 0.2rem 0.6rem;
+}
+
 .project-card-view:hover {
   transform: scale(1.02) !important;
   overflow: hidden !important;
@@ -589,6 +625,15 @@ button:focus {
   box-shadow: 4px 5px 4px 3px rgba(89, 4, 168, 0.137) !important;
   overflow: hidden !important;
   transition: all 0.4s ease 0s !important;
+}
+
+.tech-icons:focus-visible {
+  outline: 2px solid #c084f5;
+  outline-offset: 3px;
+}
+
+.about-biography p {
+  text-align: left;
 }
 
 @media (max-width: 767px) {

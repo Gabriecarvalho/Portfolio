@@ -5,11 +5,16 @@ import Particle from "../Particle";
 import pdf from "../../Assets/curriculo_gabriel_carvalho_silva.pdf";
 import { AiOutlineDownload } from "react-icons/ai";
 import { Document, Page, pdfjs } from "react-pdf";
+import { useLanguage } from "../../contexts/LanguageContext";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
 pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.js`;
 
 function ResumeNew() {
   const [width, setWidth] = useState(1200);
+  const { language } = useLanguage();
+  const downloadLabel = language === "pt"
+    ? "Baixar currículo em português"
+    : "Download Portuguese resume";
 
   useEffect(() => {
     setWidth(window.innerWidth);
@@ -27,7 +32,7 @@ function ResumeNew() {
             style={{ maxWidth: "250px" }}
           >
             <AiOutlineDownload />
-            &nbsp;Download CV
+            &nbsp;{downloadLabel}
           </Button>
         </Row>
 
@@ -45,7 +50,7 @@ function ResumeNew() {
             style={{ maxWidth: "250px" }}
           >
             <AiOutlineDownload />
-            &nbsp;Download CV
+            &nbsp;{downloadLabel}
           </Button>
         </Row>
       </Container>

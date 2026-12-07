@@ -1,5 +1,5 @@
 import React from "react";
-import { Col, Row } from "react-bootstrap";
+import { Row } from "react-bootstrap";
 import {
   DiJavascript1,
   DiReact,
@@ -10,44 +10,39 @@ import {
   DiJava,
 } from "react-icons/di";
 import {
-  SiFirebase,
+  SiDjango,
+  SiMongodb,
   SiNextdotjs,
+  SiOracle,
   SiPostgresql,
+  SiSpring,
+  SiVuedotjs,
 } from "react-icons/si";
+import IconWithTooltip from "./IconWithTooltip";
 
 function Techstack() {
+  const technologies = [
+    { name: "Python", icon: <DiPython /> },
+    { name: "Java", icon: <DiJava /> },
+    { name: "Spring Boot", icon: <SiSpring /> },
+    { name: "Django", icon: <SiDjango /> },
+    { name: "Node.js", icon: <DiNodejs /> },
+    { name: "JavaScript", icon: <DiJavascript1 /> },
+    { name: "React", icon: <DiReact /> },
+    { name: "Vue.js", icon: <SiVuedotjs /> },
+    { name: "Next.js", icon: <SiNextdotjs /> },
+    { name: "MySQL", icon: <DiMysql /> },
+    { name: "PostgreSQL", icon: <SiPostgresql /> },
+    { name: "Oracle", icon: <SiOracle /> },
+    { name: "MongoDB", icon: <SiMongodb /> },
+    { name: "Git", icon: <DiGit /> },
+  ];
+
   return (
     <Row style={{ justifyContent: "center", paddingBottom: "50px" }}>
-      <Col xs={4} md={2} className="tech-icons">
-        <DiMysql />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <DiJavascript1 />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <DiNodejs />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <DiReact />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <SiNextdotjs />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <DiGit />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <SiFirebase />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <SiPostgresql />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <DiPython />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <DiJava />
-      </Col>
+      {technologies.map(({ name, icon }) => (
+        <IconWithTooltip key={name} name={name} icon={icon} />
+      ))}
     </Row>
   );
 }

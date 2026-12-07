@@ -1,35 +1,30 @@
 import React from "react";
-import { Col, Row } from "react-bootstrap";
+import { Row } from "react-bootstrap";
 import {
-  SiVisualstudiocode,
-  SiPostman,
-  SiSlack,
-  SiVercel,
-  SiIntellijidea,
-  SiLinux,
+  SiAmazonaws,
+  SiDocker,
+  SiGithubactions,
+  SiGrafana,
+  SiK6,
+  SiPowerbi,
 } from "react-icons/si";
+import IconWithTooltip from "./IconWithTooltip";
 
 function Toolstack() {
+  const tools = [
+    { name: "AWS", icon: <SiAmazonaws /> },
+    { name: "Docker", icon: <SiDocker /> },
+    { name: "GitHub Actions", icon: <SiGithubactions /> },
+    { name: "Grafana", icon: <SiGrafana /> },
+    { name: "k6", icon: <SiK6 /> },
+    { name: "Power BI", icon: <SiPowerbi /> },
+  ];
+
   return (
     <Row style={{ justifyContent: "center", paddingBottom: "50px" }}>
-      <Col xs={4} md={2} className="tech-icons">
-        <SiLinux />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <SiIntellijidea />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <SiVisualstudiocode />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <SiPostman />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <SiSlack />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <SiVercel />
-      </Col>
+      {tools.map(({ name, icon }) => (
+        <IconWithTooltip key={name} name={name} icon={icon} />
+      ))}
     </Row>
   );
 }

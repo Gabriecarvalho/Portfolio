@@ -6,8 +6,11 @@ import Techstack from "./Techstack";
 import Aboutcard from "./AboutCard";
 import laptopImg from "../../Assets/about.png";
 import Toolstack from "./Toolstack";
+import { useLanguage } from "../../contexts/LanguageContext";
 
 function About() {
+  const { language } = useLanguage();
+
   return (
     <Container fluid className="about-section">
       <Particle />
@@ -22,7 +25,9 @@ function About() {
             }}
           >
             <h1 style={{ fontSize: "2.1em", paddingBottom: "20px" }}>
-              Saiba quem <strong className="purple">EU SOU</strong>
+              {language === "pt"
+                ? <>Sobre <strong className="purple">mim</strong></>
+                : <>About <strong className="purple">me</strong></>}
             </h1>
             <Aboutcard />
           </Col>
@@ -35,13 +40,17 @@ function About() {
           </Col>
         </Row>
         <h1 className="project-heading">
-          Competências <strong className="purple">Profissionais</strong>
+          {language === "pt"
+            ? <>Tecnologias <strong className="purple">e competências</strong></>
+            : <>Technologies <strong className="purple">and skills</strong></>}
         </h1>
 
         <Techstack />
 
         <h1 className="project-heading">
-          <strong className="purple">Ferramentas</strong> que utilizo
+          {language === "pt"
+            ? <><strong className="purple">Cloud, DevOps</strong> e análise</>
+            : <><strong className="purple">Cloud, DevOps</strong>, and analytics</>}
         </h1>
         <Toolstack />
 

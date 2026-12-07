@@ -10,12 +10,16 @@ import {
   AiOutlineFundProjectionScreen,
   AiOutlineUser,
 } from "react-icons/ai";
-
 import { CgFileDocument } from "react-icons/cg";
+import { useLanguage } from "../contexts/LanguageContext";
 
 function NavBar() {
   const [expand, updateExpanded] = useState(false);
   const [navColour, updateNavbar] = useState(false);
+  const { language, toggleLanguage } = useLanguage();
+  const labels = language === "pt"
+    ? { home: "Início", about: "Sobre mim", projects: "Projetos", resume: "Currículo" }
+    : { home: "Home", about: "About", projects: "Projects", resume: "Resume" };
 
   function scrollHandler() {
     if (window.scrollY >= 20) {
@@ -36,7 +40,7 @@ function NavBar() {
     >
       <Container>
         <Navbar.Brand className="d-flex">
-          <span className="purple">Portfolio</span>
+          <span className="purple">Gabriel Carvalho</span>
         </Navbar.Brand>
         <Navbar.Toggle
           aria-controls="responsive-navbar-nav"
@@ -52,7 +56,7 @@ function NavBar() {
           <Nav className="ms-auto" defaultActiveKey="#home">
             <Nav.Item>
               <Nav.Link as={Link} to="/" onClick={() => updateExpanded(false)}>
-                <AiOutlineHome style={{ marginBottom: "2px" }} /> Home
+                <AiOutlineHome style={{ marginBottom: "2px" }} /> {labels.home}
               </Nav.Link>
             </Nav.Item>
 
@@ -62,7 +66,7 @@ function NavBar() {
                 to="/about"
                 onClick={() => updateExpanded(false)}
               >
-                <AiOutlineUser style={{ marginBottom: "2px" }} /> Sobre
+                <AiOutlineUser style={{ marginBottom: "2px" }} /> {labels.about}
               </Nav.Link>
             </Nav.Item>
 
@@ -75,7 +79,7 @@ function NavBar() {
                 <AiOutlineFundProjectionScreen
                   style={{ marginBottom: "2px" }}
                 />{" "}
-                Projetos
+                {labels.projects}
               </Nav.Link>
             </Nav.Item>
 
@@ -85,11 +89,20 @@ function NavBar() {
                 to="/resume"
                 onClick={() => updateExpanded(false)}
               >
-                <CgFileDocument style={{ marginBottom: "2px" }} /> Resume
+                <CgFileDocument style={{ marginBottom: "2px" }} /> {labels.resume}
               </Nav.Link>
             </Nav.Item>
 
-            
+            <Nav.Item className="language-toggle">
+              <Button
+                variant="outline-light"
+                onClick={toggleLanguage}
+                aria-label={language === "pt" ? "Switch language to English" : "Mudar idioma para português"}
+                aria-pressed={language === "en"}
+              >
+                {language === "pt" ? "EN" : "PT"}
+              </Button>
+            </Nav.Item>
 
             <Nav.Item className="fork-btn">
               <Button
