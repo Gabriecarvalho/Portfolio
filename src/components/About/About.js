@@ -12,7 +12,7 @@ function About() {
   const { language } = useLanguage();
 
   return (
-    <Container fluid className="about-section">
+    <Container fluid className="about-section" id="competencias">
       <Particle />
       <Container>
         <Row style={{ justifyContent: "center", padding: "10px" }}>

@@ -11,7 +11,7 @@ function Home() {
 
   return (
     <section>
-      <Container fluid className="home-section" id="home">
+      <Container fluid className="home-section" id="inicio">
         <Particle />
         <Container className="home-content">
           <Row>

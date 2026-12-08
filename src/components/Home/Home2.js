@@ -1,6 +1,6 @@
 import React from "react";
 import { Container, Row, Col } from "react-bootstrap";
-import myImg from "../../Assets/avatar.svg";
+import profilePhoto from "../../Assets/gabriel-profile.jfif";
 import Tilt from "react-parallax-tilt";
 import {
   AiFillGithub,
@@ -13,7 +13,7 @@ function Home2() {
   const { language } = useLanguage();
 
   return (
-    <Container fluid className="home-about-section" id="about">
+    <Container fluid className="home-about-section" id="sobre">
       <Container>
         <Row>
           <Col md={8} className="home-about-description">
@@ -48,7 +48,13 @@ function Home2() {
           </Col>
           <Col md={4} className="myAvtar">
             <Tilt>
-              <img src={myImg} className="img-fluid" alt="avatar" />
+              <div className="profile-photo-frame">
+                <img
+                  src={profilePhoto}
+                  className="img-fluid profile-photo"
+                  alt={language === "pt" ? "Foto de Gabriel Carvalho" : "Gabriel Carvalho photo"}
+                />
+              </div>
             </Tilt>
           </Col>
         </Row>

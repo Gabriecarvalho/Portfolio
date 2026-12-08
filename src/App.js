@@ -5,13 +5,7 @@ import Home from "./components/Home/Home";
 import About from "./components/About/About";
 import Projects from "./components/Projects/Projects";
 import Resume from "./components/Resume/ResumeNew";
-import {
-  BrowserRouter as Router,
-  Route,
-  Routes,
-  Navigate
-} from "react-router-dom";
-import ScrollToTop from "./components/ScrollToTop";
+import Footer from "./components/Footer";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import "./style.css";
 import "./App.css";
@@ -19,6 +13,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 
 function App() {
   const [load, upadateLoad] = useState(true);
+  const [theme, setTheme] = useState("dark");
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -28,22 +23,27 @@ function App() {
     return () => clearTimeout(timer);
   }, []);
 
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
+  function toggleTheme() {
+    setTheme((currentTheme) => currentTheme === "dark" ? "light" : "dark");
+  }
+
   return (
     <LanguageProvider>
-      <Router>
-        <Preloader load={load} />
-        <div className="App" id={load ? "no-scroll" : "scroll"}>
-          <Navbar />
-          <ScrollToTop />
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/project" element={<Projects />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/resume" element={<Resume />} />
-            <Route path="*" element={<Navigate to="/"/>} />
-          </Routes>
-        </div>
-      </Router>
+      <Preloader load={load} />
+      <div className="App" id={load ? "no-scroll" : "scroll"}>
+        <Navbar theme={theme} toggleTheme={toggleTheme} />
+        <main>
+          <Home />
+          <Projects />
+          <About />
+          <Resume />
+        </main>
+        <Footer />
+      </div>
     </LanguageProvider>
   );
 }

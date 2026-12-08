@@ -82,7 +82,7 @@ function Projects() {
   const { language } = useLanguage();
 
   return (
-    <Container fluid className="project-section">
+    <Container fluid className="project-section" id="projetos">
       <Particle />
       <Container>
         <h1 className="project-heading">
